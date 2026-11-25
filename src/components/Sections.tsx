@@ -82,7 +82,7 @@ export function Marquee() {
 }
 
 /* -------------------------------- Projects -------------------------------- */
-const FILTERS: [Category | "all", string][] = [["all", "All work"], ["ai", "AI"], ["commerce", "E-commerce"], ["iot", "IoT"], ["web", "Web"]];
+const FILTERS: [Category | "all", string][] = [["all", "All work"], ["ai", "AI"], ["commerce", "E-commerce"], ["iot", "IoT"], ["web", "Full stack"]];
 
 function BrowserFrame({ src, alt }: { src: string; alt: string }) {
   return (
@@ -140,7 +140,7 @@ function MiniProject({ p }: { p: Project }) {
   const Icon = ART_ICON[p.category[0]];
   return (
     <TiltCard max={7} className="h-full rounded-3xl">
-      <a href={p.code} target="_blank" rel="noreferrer" className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-panel/80 transition hover:border-white/20">
+      <a href={p.demo ?? p.code} target="_blank" rel="noreferrer" className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-panel/80 transition hover:border-white/20">
         <div className="relative aspect-[16/10] overflow-hidden">
           {p.image ? (
             <img src={img(p.image)} alt={`${p.title} preview`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
@@ -153,7 +153,10 @@ function MiniProject({ p }: { p: Project }) {
           <span className="glass absolute top-4 right-4 grid h-9 w-9 place-items-center rounded-full text-white opacity-0 transition group-hover:opacity-100"><ArrowUpRight className="h-4 w-4" /></span>
         </div>
         <div className="flex flex-1 flex-col p-6">
-          <p className="text-[11px] tracking-[0.2em] text-zinc-500 uppercase">{p.kicker}</p>
+          <p className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
+            {p.kicker}
+            {p.demo && <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] tracking-normal text-emerald-300 normal-case">▶ Live demo</span>}
+          </p>
           <h4 className="mt-2 font-display text-xl font-semibold text-white">{p.title}</h4>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-mist">{p.summary}</p>
           <div className="mt-4 flex flex-wrap gap-1.5">{p.stack.slice(0, 4).map((s) => <span key={s} className="chip">{s}</span>)}</div>
@@ -170,7 +173,7 @@ export function Projects() {
   return (
     <section id="projects" className="section-wrap py-28 sm:py-36">
       <SectionTitle index="02" eyebrow="Featured work" title={<>Real products.<br /><span className="text-gradient">Live demos. Open source.</span></>}>
-        Four flagship builds with a working demo you can open in your browser, plus the rest of what I've shipped. Every repository includes tests, CI and setup instructions.
+        Flagship builds with a working demo you can open in your browser, plus the rest of what I've shipped. Cards marked “Live demo” open straight into the app.
       </SectionTitle>
       <div className="mb-16 flex flex-wrap gap-2">
         {FILTERS.map(([k, label]) => (
