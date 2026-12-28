@@ -49,7 +49,7 @@ export function About() {
           <Reveal delay={0.1}><h2 className="heading mt-4">I don't just write code.<br /><span className="text-gradient">I ship what ideas are trying to become.</span></h2></Reveal>
           <Reveal delay={0.2}>
             <p className="mt-6 text-lg leading-relaxed text-mist">I'm a full stack developer who builds AI into real products: agents that call tools and take actions, retrieval systems that cite their sources, stores that understand plain-language search, and dashboards that watch hardware in real time.</p>
-            <p className="mt-4 text-lg leading-relaxed text-mist">I work across the whole lifecycle: shaping the product, designing the data model and APIs, building the interface, then testing, containerising and deploying it. Every project below has tests, CI and a live demo you can open right now.</p>
+            <p className="mt-4 text-lg leading-relaxed text-mist">I work across the whole lifecycle: shaping the product, designing the data model and APIs, building the interface, then testing, containerising and deploying it. Featured projects have a live demo you can open right now.</p>
           </Reveal>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {STATS.map((s, i) => (
