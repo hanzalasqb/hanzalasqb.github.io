@@ -146,6 +146,19 @@ export const FEATURED: Project[] = [
 
 export const MORE: Project[] = [
   {
+    slug: "ecommerce-analytics",
+    title: "E-Commerce Analytics Dashboard",
+    kicker: "Data analysis · Streamlit",
+    category: ["commerce"],
+    summary: "An interactive dashboard on 98,000 real orders from the Brazilian marketplace Olist, with Pandas cleaning, 13 chart types and linked filters. It shows how late delivery cuts the average review from 4.29 to 2.27 stars.",
+    highlights: [],
+    stack: ["Python", "Pandas", "Matplotlib", "Seaborn", "Streamlit"],
+    image: "projects/ecommerce-analytics.webp",
+    demo: "https://hanzalasqb-ecommerce-analytics.streamlit.app",
+    code: gh("ecommerce-analytics-dashboard"),
+    accent: "#60a5fa",
+  },
+  {
     slug: "copilot",
     title: "AI Engineering Copilot",
     kicker: "AI workspace",
@@ -290,8 +303,8 @@ export const EXPERIENCE = [
 ];
 
 export const STATS = [
-  { value: 21, suffix: "", label: "Public projects" },
-  { value: 10, suffix: "", label: "Live demos" },
+  { value: 22, suffix: "", label: "Public projects" },
+  { value: 11, suffix: "", label: "Live demos" },
   { value: 3, suffix: "", label: "Industry roles" },
   { value: 110, suffix: "+", label: "Automated tests" },
 ];
